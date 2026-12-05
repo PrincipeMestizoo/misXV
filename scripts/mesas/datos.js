@@ -41,7 +41,7 @@ export const MESAS = [
     ['Santiago Vásquez Méndez', false],
     ['Daniela Sánchez', false],
     ['Mauricio Tunubalá', false],
-    ['Carlos Alberto Bosca', false],
+    ['Carlos Alberto Gasca', false],
     ['Sebastián Artunduaga', false],
     ['Daniela', false],
     ['Liceth Tunubalá', false],
