@@ -22,7 +22,7 @@ export const MESAS = [
     ['Yamile Orozco', false],
     ['Mariana Arias', false],
     ['Gael Arias Orozco', true],
-    ['Daniel González', false],
+    ['Edmundo Vásquez', false],
     ['Laura Isabel Escobar', false],
   ] },
   { numero: 3, personas: [
@@ -98,8 +98,8 @@ export const MESAS = [
     ['Juan Diego Ruiz', false],
   ] },
   { numero: 9, personas: [
-    ['Edgar Artunduaga Arias', false],
-    ['Alba López', false],
+    ['Juan Jose Artunduaga', false],
+    ['Salma Paloma', false],
     ['Fernando Sánchez', false],
     ['Jakeline', false],
     ['Gloria Stella Sánchez', false],
