@@ -15,8 +15,6 @@
 
     // WhatsApp (con indicativo de país, sin + ni espacios)
     phone: '573113337059',
-    whatsappMessage:
-      '¡Hola Heyli! Quiero confirmar mi asistencia a tus XV años el sábado 5 de diciembre.',
 
     // Ubicación. Si conoces las coordenadas exactas de la finca, ponlas en
     // `coords` (ej. '4.4851,-75.7420') y el mapa / botones las usarán.
@@ -42,11 +40,15 @@
 
   /* ------------------------------------------------------------------
      Al recargar, siempre iniciar en el primer apartado
+     (salvo si el enlace abre la consulta de mesas)
      ------------------------------------------------------------------ */
+  const directToTables = /^#(site|mesa-\d+)$/.test(location.hash);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  window.scrollTo(0, 0);
-  window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+  if (location.hash && !directToTables) history.replaceState(null, '', location.pathname + location.search);
+  if (!directToTables) {
+    window.scrollTo(0, 0);
+    window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+  }
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -543,21 +545,11 @@
   })();
 
   /* ------------------------------------------------------------------
-     Enlaces: calendario, mapa, WhatsApp
+     Enlaces: mapa y WhatsApp
      ------------------------------------------------------------------ */
   (function links() {
     const enc = encodeURIComponent;
-    const toICS = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const end = new Date(EVENT_DATE.getTime() + CONFIG.durationHours * 3600e3);
     const where = CONFIG.place.coords || CONFIG.place.query;
-
-    const cal = $('#addCalendar');
-    if (cal) cal.href =
-      'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-      `&text=${enc(`Mis XV · ${CONFIG.name}`)}` +
-      `&dates=${toICS(EVENT_DATE)}/${toICS(end)}` +
-      `&details=${enc('Eucaristía y celebración de los quince años de Heyli. Código de vestuario: beige.')}` +
-      `&location=${enc(`${CONFIG.place.name}, Vía El Caimo, Armenia, Quindío`)}`;
 
     // Solo rellena los enlaces que sigan vacíos (href="#") o el mapa sin src,
     // así se respetan los enlaces personalizados escritos en index.html.
@@ -574,7 +566,6 @@
       : `https://waze.com/ul?q=${enc(where)}&navigate=yes`);
 
     setIfEmpty('#routeHelpBtn', 'href', `https://wa.me/${CONFIG.phone}?text=${enc('¡Hola! Voy en camino a la Finca El Rocío (vía El Caimo) para los XV de Heyli. ¿Me ayudas con las indicaciones desde la Estación de Policía San Pedro?')}`);
-    setIfEmpty('#rsvpBtn', 'href', `https://wa.me/${CONFIG.phone}?text=${enc(CONFIG.whatsappMessage)}`);
   })();
 
   /* ------------------------------------------------------------------
@@ -683,4 +674,18 @@
 
     go(0);
   })();
+
+  /* ------------------------------------------------------------------
+     Enlace directo a la consulta de mesas: sin portal
+     ------------------------------------------------------------------ */
+  if (directToTables) {
+    portal.classList.add('is-gone');
+    document.body.classList.remove('is-locked');
+    document.body.classList.add('is-ready');
+    setMusicUI(false);
+    // El navegador exige un toque antes de reproducir sonido
+    document.addEventListener('click', (e) => {
+      if (!musicBtn.contains(e.target) && audio.paused) playMusic();
+    }, { once: true });
+  }
 })();

@@ -35,6 +35,7 @@
     />
 
     <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/mesas.css" />
   </head>
   <body class="is-locked">
     <!-- ============ Definiciones SVG compartidas (alas, adornos) ============ -->
@@ -92,7 +93,7 @@
           <span class="seal__ring"></span>
           <span class="seal__mono">H</span>
         </div>
-        <p class="portal__eyebrow">Has recibido una invitación mágica</p>
+        <p class="portal__eyebrow">Gracias por asistir a esta celebración</p>
         <h1 class="portal__title">Mis XV <span>Heyli</span></h1>
         <button class="btn btn--gold portal__btn" id="openInvite" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -147,7 +148,7 @@
       ></span>
     </button>
 
-    <main>
+    <main id="invitacion">
       <!-- ============ 1. INTRODUCCIÓN ============ -->
       <header class="hero" id="inicio">
         <div class="hero__glow" aria-hidden="true"></div>
@@ -213,17 +214,12 @@
             pongo mis sueños y mi camino.<br />
             <em>¡Hoy florecen mis quince primaveras!</em>
           </blockquote>
-          <p class="hero__date" data-hero="5">
-            <span>Sábado</span><span class="dot">✦</span
-            ><span>05 · 12 · 2026</span><span class="dot">✦</span
-            ><span>5:00 PM</span>
-          </p>
         </div>
 
         <a
           class="scroll-cue"
-          href="#prologo"
-          aria-label="Desplazarse al prólogo"
+          href="#tu-mesa"
+          aria-label="Desplazarse a tu mesa"
         >
           <span>Desliza</span>
           <i aria-hidden="true"></i>
@@ -241,6 +237,54 @@
           />
         </svg>
       </header>
+
+      <!-- ============ CONSULTA TU MESA ============ -->
+      <section class="section section--cream section--mesa" id="tu-mesa">
+        <div class="container">
+            <article class="card card--feature" data-reveal>
+              <div class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48">
+                  <path
+                    d="M6 12h36v26H6z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M6 12l18 14 18-14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M24 34c-4-3-6-5-6-7.4a3 3 0 0 1 6-1 3 3 0 0 1 6 1C30 29 28 31 24 34z"
+                    fill="currentColor"
+                    opacity=".9"
+                  />
+                </svg>
+              </div>
+              <h3 class="card__title">Asistencia confirmada</h3>
+              <p class="card__thanks">¡Gracias!</p>
+              <p>
+                Gracias por confirmar tu asistencia. Ya tienes un lugar
+                reservado para celebrar conmigo; consulta aquí cuál es tu mesa.
+              </p>
+              <a class="btn btn--gold btn--wide" href="#site">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.9 4.9-1.4 1.4-4.9-4.9A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z" />
+                </svg>
+                Consultar mi mesa
+              </a>
+            </article>
+        </div>
+        <svg class="mesa-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path class="mesa-wave__velo" d="M0 50C240 0 480 110 720 70S1200 10 1440 60v60H0z" />
+          <path class="mesa-wave__base" d="M0 70C240 20 480 130 720 90S1200 30 1440 80v40H0z" />
+          <path class="mesa-wave__hilo" d="M0 50C240 0 480 110 720 70S1200 10 1440 60" />
+        </svg>
+      </section>
 
       <!-- ============ 2. PRÓLOGO ============ -->
       <section class="section section--cream" id="prologo">
@@ -356,20 +400,6 @@
               <p class="countdown__msg" id="countdownMsg">
                 para vivir juntos una noche mágica
               </p>
-              <a
-                class="btn btn--ghost"
-                id="addCalendar"
-                href="#"
-                target="_blank"
-                rel="noopener"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"
-                  />
-                </svg>
-                Agregar a mi calendario
-              </a>
             </article>
           </div>
         </div>
@@ -380,7 +410,7 @@
         <div class="container">
           <header class="section__head">
             <p class="eyebrow" data-reveal>Ceremonia &amp; celebración</p>
-            <h2 class="title" data-reveal data-delay="1">Eucaristía y Lugar</h2>
+            <h2 class="title" data-reveal data-delay="1">Recuerda el lugar</h2>
             <svg class="ornament" data-reveal data-delay="2" aria-hidden="true">
               <use href="#ornament" />
             </svg>
@@ -505,140 +535,8 @@
         </div>
       </section>
 
-      <!-- ============ 5. DATOS RELEVANTES ============ -->
-      <section class="section section--forest" id="detalles">
-        <div class="container">
-          <header class="section__head">
-            <p class="eyebrow eyebrow--light" data-reveal>Importante</p>
-            <h2 class="title title--light" data-reveal data-delay="1">
-              Detalles para ti
-            </h2>
-            <svg class="ornament" data-reveal data-delay="2" aria-hidden="true">
-              <use href="#ornament" />
-            </svg>
-          </header>
-
-          <div class="details">
-            <!-- Código de vestuario -->
-            <article class="card" data-reveal data-delay="1">
-              <div class="card__icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48">
-                  <path
-                    d="M17 6l7 6 7-6 9 6-4 10h-4v20H16V22h-4L8 12z"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </div>
-              <h3 class="card__title">Código de vestuario</h3>
-              <p class="card__big">Beige</p>
-              <div class="swatches" aria-hidden="true">
-                <span style="--c: #efe3cf"></span
-                ><span style="--c: #e2cfb0"></span
-                ><span style="--c: #d2b994"></span
-                ><span style="--c: #bfa27a"></span>
-              </div>
-              <div class="reserved">
-                <span class="reserved__swatch" aria-hidden="true"></span>
-                <p>
-                  Se reserva el color <strong>verde</strong> para la quinceañera
-                </p>
-              </div>
-            </article>
-
-            <!-- Confirmación de asistencia -->
-            <article class="card card--feature" data-reveal data-delay="2">
-              <div class="card__icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48">
-                  <path
-                    d="M6 12h36v26H6z"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M6 12l18 14 18-14"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M24 34c-4-3-6-5-6-7.4a3 3 0 0 1 6-1 3 3 0 0 1 6 1C30 29 28 31 24 34z"
-                    fill="currentColor"
-                    opacity=".9"
-                  />
-                </svg>
-              </div>
-              <h3 class="card__title">Confirmación de asistencia</h3>
-              <p>
-                Para asegurar que vivas esta celebración de manera cómoda y
-                especial, te agradeceré confirmar tu asistencia a través del
-                siguiente botón.
-              </p>
-              <a
-                class="btn btn--gold btn--wide"
-                id="rsvpBtn"
-                href="#"
-                target="_blank"
-                rel="noopener"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"
-                  />
-                </svg>
-                Confirmar por WhatsApp
-              </a>
-              <p class="card__phone">311 333 7059</p>
-              <div class="deadline">
-                <span class="deadline__label"
-                  >Fecha máxima de confirmación</span
-                >
-                <span class="deadline__date">27 de noviembre</span>
-              </div>
-            </article>
-
-            <!-- Sobres o regalos -->
-            <article class="card" data-reveal data-delay="3">
-              <div class="card__icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48">
-                  <path
-                    d="M6 14h36v28H6z"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M6 14l18 15 18-15"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M24 4l1.6 4.4L30 10l-4.4 1.6L24 16l-1.6-4.4L18 10l4.4-1.6z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </div>
-              <h3 class="card__title">Sobres o regalos</h3>
-              <p>
-                Tu presencia es mi mejor regalo. Si deseas tener un detalle
-                conmigo, lo recibiré con mucho cariño en sobre o como regalo.
-              </p>
-              <p class="card__script">¡Gracias!</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <!-- ============ 6. GALERÍA ============ -->
-      <section class="section section--cream" id="galeria">
+      <section class="section section--sage" id="galeria">
         <div class="container">
           <header class="section__head">
             <p class="eyebrow" data-reveal>Mi historia</p>
@@ -720,13 +618,13 @@
         >
           <path
             d="M0 0h1440v40c-240 80-480-40-720 0S240 120 0 60z"
-            fill="#fbf8f1"
+            fill="#e8efe2"
           />
         </svg>
         <div class="container footer__inner">
-          <p class="footer__script" data-reveal>Te espero</p>
+          <p class="footer__script" data-reveal>Gracias por Asistir</p>
           <p class="footer__text" data-reveal data-delay="1">
-            para hacer de esta noche un recuerdo eterno
+            Disfruta mucho esta celebración
           </p>
           <svg class="ornament" data-reveal data-delay="2" aria-hidden="true">
             <use href="#ornament" />
@@ -738,6 +636,79 @@
       </footer>
     </main>
 
+
+    <!-- ============ Consulta de mesas (#site) ============ -->
+    <main class="mesas section--sage" id="consulta" hidden>
+      <!-- ============ Búsqueda de mesa ============ -->
+      <section class="section section--sage" id="buscar" aria-labelledby="buscarTitulo">
+        <div class="container">
+          <a class="btn btn--outline volver" href="#tu-mesa">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Volver
+          </a>
+
+          <header class="section__head">
+            <p class="eyebrow">Tu lugar en la celebración</p>
+            <h1 class="title" id="buscarTitulo" tabindex="-1">Busca tu mesa</h1>
+            <svg class="ornament" aria-hidden="true"><use href="#ornament" /></svg>
+          </header>
+
+          <form class="buscador" id="formulario" role="search">
+            <label class="sr-only" for="buscador">Escribe tu nombre</label>
+            <input id="buscador" type="search" placeholder="Escribe tu nombre" autocomplete="off" enterkeyhint="search" />
+            <svg class="buscador__lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="M15.5 15.5L21 21" />
+            </svg>
+            <button class="buscador__limpiar" id="limpiar" type="button" aria-label="Borrar búsqueda" hidden>×</button>
+          </form>
+          <p class="estado" id="estado" role="status"></p>
+
+          <ul class="tarjetas" id="tarjetas"></ul>
+          <p class="vacio" id="vacio" hidden>
+            No encontramos ese nombre. Prueba solo con tu nombre o tu apellido.
+          </p>
+
+          <nav class="paginador" id="paginador" aria-label="Páginas de mesas">
+            <button id="anterior" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="paginador__paginas" id="paginas"></div>
+            <button id="siguiente" type="button" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- ============ Detalle de la mesa ============ -->
+      <section class="section section--cream" id="mesa" aria-labelledby="mesaTitulo" hidden>
+        <div class="container">
+          <a class="btn btn--outline volver" href="#site">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Vuelve a buscar
+          </a>
+
+          <header class="section__head">
+            <p class="eyebrow" id="mesaResumen"></p>
+            <h2 class="title" id="mesaTitulo" tabindex="-1"></h2>
+            <svg class="ornament" aria-hidden="true"><use href="#ornament" /></svg>
+          </header>
+
+          <div class="mesa-redonda" aria-hidden="true">
+            <div class="mesa-redonda__centro">
+              <span>Mesa</span>
+              <strong id="mesaNumero"></strong>
+            </div>
+            <ul class="asientos" id="mesaAsientos"></ul>
+          </div>
+
+          <p class="leyenda">
+            <span><i></i>Adulto</span>
+            <span><i class="es-nino"></i>Niño/a</span>
+          </p>
+          <ul class="personas" id="mesaLista"></ul>
+        </div>
+      </section>
+    </main>
+
     <script src="scripts/main.js" defer></script>
+    <script type="module" src="scripts/mesas/main.js"></script>
   </body>
 </html>

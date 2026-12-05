@@ -133,8 +133,6 @@ h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.15; }
 .btn--outline { --fg: var(--forest-900); border-color: rgba(154,122,53,.55); }
 .btn--outline:hover { --bg: var(--gold-100); }
 
-.btn--ghost { --fg: var(--gold-300); border-color: rgba(227,199,127,.45); }
-.btn--ghost:hover { --bg: rgba(227,199,127,.12); }
 
 .btn--wide { width: 100%; max-width: 360px; }
 
@@ -789,7 +787,7 @@ body.is-ready .scroll-cue { opacity: 1; }
 .unit__num.tick { animation: tick .6s var(--ease-out); }
 @keyframes tick { 0% { transform: translateY(-40%); opacity: 0; } 100% { transform: none; opacity: 1; } }
 .unit__label { margin-top: 6px; font-size: clamp(.52rem, 1.6vw, .64rem); letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark-soft); }
-.countdown__msg { margin: 1.6em 0 1.6em; font-style: italic; color: var(--on-dark-soft); }
+.countdown__msg { margin: 1.6em 0 0; font-style: italic; color: var(--on-dark-soft); }
 
 /* ==========================================================================
    4 · Lugar y mapa
@@ -880,9 +878,8 @@ body.is-ready .scroll-cue { opacity: 1; }
 @keyframes ping { to { box-shadow: 0 0 0 10px rgba(227,199,127,0); } }
 
 /* ==========================================================================
-   5 · Detalles
+   Tarjeta "Consulta tu mesa"
    ========================================================================== */
-.details { display: grid; gap: 22px; align-items: stretch; }
 
 .card {
   position: relative;
@@ -901,8 +898,18 @@ body.is-ready .scroll-cue { opacity: 1; }
   background:
     radial-gradient(ellipse at 50% 0%, rgba(227,199,127,.16), transparent 70%),
     linear-gradient(180deg, rgba(244,239,226,.1), rgba(244,239,226,.04));
-  border-color: rgba(227,199,127,.5);
+  border-color: var(--gold-300);
 }
+.card--feature::after {      /* halo que respira para resaltar la tarjeta */
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 4px rgba(227,199,127,.14), 0 0 48px rgba(227,199,127,.38);
+  pointer-events: none;
+  animation: halo 3.4s ease-in-out infinite;
+}
+@keyframes halo { 50% { opacity: .35; } }
 .card__icon {
   width: 60px;
   height: 60px;
@@ -915,60 +922,18 @@ body.is-ready .scroll-cue { opacity: 1; }
 }
 .card__icon svg { width: 30px; height: 30px; }
 .card__title { font-size: .8rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-300); margin-bottom: 1.2em; line-height: 1.6; }
-.card__big { font: 400 clamp(3rem, 9vw, 3.8rem)/1 var(--script); color: #e9dcc3; margin-bottom: .35em; }
-.card__script { font: 400 2.4rem/1 var(--script); color: var(--gold-300); margin: .4em 0 0; }
-.card__phone { margin: 1em 0 0; font-size: .82rem; letter-spacing: .18em; color: var(--on-dark-soft); }
+.card__thanks { font: 400 clamp(3.2rem, 10vw, 4rem)/1.1 var(--script); color: var(--gold-300); margin-bottom: .2em; text-shadow: 0 0 30px rgba(227,199,127,.45); }
 
-.swatches { display: flex; justify-content: center; gap: 10px; margin-bottom: 1.6em; }
-.swatches span {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--c);
-  box-shadow: 0 0 0 2px var(--forest-900), 0 0 0 3px rgba(227,199,127,.45);
+/* Sección clara (continúa la ola del inicio) con la tarjeta en verde bosque */
+.section--mesa {
+  padding: clamp(40px, 7vw, 80px) 0 clamp(110px, 15vw, 190px);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--sage-100) 55%, var(--sage-300) 100%);
 }
-
-.reserved {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-align: left;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(10,28,22,.45);
-  border: 1px dashed rgba(227,199,127,.35);
-}
-.reserved p { margin: 0; font-size: .86rem; line-height: 1.6; }
-.reserved strong { color: #8fd1a8; }
-.reserved__swatch {
-  position: relative;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #7fd3a0, #2f8a5c 60%, #1e5c3e);
-  box-shadow: 0 0 14px rgba(127,211,160,.45);
-}
-.reserved__swatch::after {        /* pequeña corona */
-  content: "♛";
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 14px;
-  color: var(--gold-300);
-}
-
-.deadline {
-  margin-top: 1.8em;
-  padding-top: 1.4em;
-  border-top: 1px solid rgba(227,199,127,.25);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.deadline__label { font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; color: var(--on-dark-soft); }
-.deadline__date { font: 400 clamp(2.2rem, 7vw, 2.8rem)/1.2 var(--script); color: var(--gold-300); }
+.mesa-wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(60px, 10vw, 130px); pointer-events: none; }
+.mesa-wave__velo { fill: var(--cream); opacity: .55; }
+.mesa-wave__base { fill: var(--cream); }
+.mesa-wave__hilo { fill: none; stroke: var(--gold-500); stroke-opacity: .55; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.section--mesa .card { max-width: 520px; margin: 0 auto; background-color: var(--forest-900); box-shadow: var(--shadow-soft); }
 
 /* ==========================================================================
    6 · Galería
@@ -1138,8 +1103,6 @@ body.is-ready .scroll-cue { opacity: 1; }
    ========================================================================== */
 @media (min-width: 640px) {
   .carousel__viewport { aspect-ratio: 4 / 3; }
-  .details { grid-template-columns: 1fr 1fr; }
-  .card--feature { grid-column: 1 / -1; grid-row: 1; }
 }
 
 @media (min-width: 900px) {
@@ -1155,10 +1118,6 @@ body.is-ready .scroll-cue { opacity: 1; }
   .venue__note { margin-inline: 0; }
   .venue__actions { justify-content: flex-start; }
 
-  .details { grid-template-columns: 1fr 1.15fr 1fr; }
-  .card--feature { grid-column: auto; grid-row: auto; }
-  .card--feature.is-visible { transform: translateY(-14px); }
-  .card--feature.is-done:hover { transform: translateY(-20px); }
 
   .carousel__viewport { aspect-ratio: 16 / 11; }
 }
@@ -1258,3 +1217,12 @@ body.is-ready .scroll-cue { opacity: 1; }
 .hero__name { position: relative; left: -.07em; text-indent: 0; }
 .seal__mono { position: relative; left: -.06em; }
 .portal__eyebrow { padding-left: .3em; }
+
+/* La galería termina en verde salvia liso para unirse sin franjas con la ola del cierre */
+#galeria {
+  background:
+    linear-gradient(180deg, transparent 65%, var(--sage-100) 96%),
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,.7) 0, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(227,199,127,.18) 0, transparent 45%),
+    var(--sage-100);
+}
